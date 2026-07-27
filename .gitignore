@@ -1,0 +1,153 @@
+# Defensive ignore list for the public showcase repository.
+#
+# This repository should contain ONLY markdown and screenshots. Everything
+# below is denied so that a stray copy, a careless `cp -r`, or an editor
+# writing a scratch file cannot leak source code, data or credentials.
+#
+# If you find yourself wanting to remove a rule to commit something: don't.
+# Add a labelled excerpt to the markdown instead.
+
+# ── Source code ──────────────────────────────────────────────────────────────
+*.dart
+*.py
+*.ts
+*.tsx
+*.js
+*.jsx
+*.java
+*.kt
+*.kts
+*.swift
+*.m
+*.mm
+*.h
+*.c
+*.cc
+*.cpp
+*.rs
+*.go
+*.rb
+*.sh
+*.bash
+*.ps1
+*.bat
+*.cmd
+
+# ── Data and databases ───────────────────────────────────────────────────────
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sql
+*.csv
+*.tsv
+*.parquet
+*.ndjson
+*.jsonl
+*.dump
+*.bak
+
+# JSON is blocked wholesale: every JSON file in this project is either data,
+# a lockfile, or a config. Format examples belong in fenced code blocks.
+*.json
+*.json5
+*.jsonc
+
+# ── Config, manifests, build files ───────────────────────────────────────────
+*.yaml
+*.yml
+*.toml
+*.ini
+*.cfg
+*.conf
+*.properties
+*.gradle
+*.lock
+*.plist
+*.xcconfig
+pubspec.*
+Makefile
+CMakeLists.txt
+Dockerfile*
+requirements*.txt
+
+# ── Secrets ──────────────────────────────────────────────────────────────────
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.keystore
+*.jks
+*.p12
+*.p8
+*.mobileprovision
+*.cer
+*.crt
+credentials*
+secrets*
+service-account*
+
+# ── Archives and binaries ────────────────────────────────────────────────────
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.gz
+*.7z
+*.rar
+*.jar
+*.apk
+*.aab
+*.ipa
+*.exe
+*.dll
+*.so
+*.dylib
+*.app
+*.dmg
+*.msix
+
+# ── Directories that must never appear here ──────────────────────────────────
+lib/
+test/
+scripts/
+scripts_win/
+backend/
+data/
+compendium/
+compendium_output/
+downloaded_data/
+dnd_app/
+build/
+android/
+ios/
+macos/
+windows/
+linux/
+.dart_tool/
+node_modules/
+__pycache__/
+.claude/
+.superpowers/
+.vscode/
+
+# ── Tooling noise ────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp
+*~
+
+# ── Allowances: this repo is markdown + screenshots, nothing else ────────────
+!.gitignore
+!**/*.md
+!assets/.gitkeep
+!assets/*.png
+!assets/*.jpg
+!assets/*.jpeg
+!assets/*.webp
+!assets/*.gif
